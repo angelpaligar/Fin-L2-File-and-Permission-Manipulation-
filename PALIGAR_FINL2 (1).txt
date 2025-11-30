@@ -1,0 +1,131 @@
+
+C:\Users\angel\Desktop>mkdir C:\FinL2_Work 2>nul
+
+C:\Users\angel\Desktop>cd /d C:\FinL2_Work
+
+C:\FinL2_Work>mkdir "System Files"
+
+C:\FinL2_Work>mkdir "Program Files"
+
+C:\FinL2_Work>echo. > "sys.txt"
+
+C:\FinL2_Work>echo. > "prog.txt"
+
+C:\FinL2_Work>icacls "System Files"
+System Files BUILTIN\Administrators:(I)(OI)(CI)(F)
+             NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+             BUILTIN\Users:(I)(OI)(CI)(RX)
+             NT AUTHORITY\Authenticated Users:(I)(M)
+             NT AUTHORITY\Authenticated Users:(I)(OI)(CI)(IO)(M)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\FinL2_Work>icacls "Program Files"
+Program Files BUILTIN\Administrators:(I)(OI)(CI)(F)
+              NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+              BUILTIN\Users:(I)(OI)(CI)(RX)
+              NT AUTHORITY\Authenticated Users:(I)(M)
+              NT AUTHORITY\Authenticated Users:(I)(OI)(CI)(IO)(M)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\FinL2_Work>icacls "sys.txt"
+sys.txt BUILTIN\Administrators:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        BUILTIN\Users:(I)(RX)
+        NT AUTHORITY\Authenticated Users:(I)(M)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\FinL2_Work>icacls "prog.txt"
+prog.txt BUILTIN\Administrators:(I)(F)
+         NT AUTHORITY\SYSTEM:(I)(F)
+         BUILTIN\Users:(I)(RX)
+         NT AUTHORITY\Authenticated Users:(I)(M)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\FinL2_Work>icacls "System Files" /grant:r "%USERNAME%:(F,M,WDAC)"
+processed file: System Files
+Successfully processed 1 files; Failed processing 0 files
+
+C:\FinL2_Work>icacls "Program Files" /grant:r "%USERNAME%:(F,M,WDAC)"
+processed file: Program Files
+Successfully processed 1 files; Failed processing 0 files
+
+C:\FinL2_Work>icacls "sys.txt" /deny "%USERNAME%:(D,WDAC)"
+processed file: sys.txt
+Successfully processed 1 files; Failed processing 0 files
+
+C:\FinL2_Work>icacls "prog.txt" /deny "%USERNAME%:(D,WDAC)"
+processed file: prog.txt
+Successfully processed 1 files; Failed processing 0 files
+
+C:\FinL2_Work>(for %i in ("System Files" "Program Files" "sys.txt" "prog.txt") do @echo %i & icacls "%i")
+"System Files"
+Invalid parameter "Files"
+"Program Files"
+Invalid parameter "Files"
+"sys.txt"
+sys.txt EDDIELYN-DML\angel:(DENY)(D,WDAC)
+        BUILTIN\Administrators:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        BUILTIN\Users:(I)(RX)
+        NT AUTHORITY\Authenticated Users:(I)(M)
+
+Successfully processed 1 files; Failed processing 0 files
+"prog.txt"
+prog.txt EDDIELYN-DML\angel:(DENY)(D,WDAC)
+         BUILTIN\Administrators:(I)(F)
+         NT AUTHORITY\SYSTEM:(I)(F)
+         BUILTIN\Users:(I)(RX)
+         NT AUTHORITY\Authenticated Users:(I)(M)
+
+Successfully processed 1 files; Failed processing 0 files
+
+C:\FinL2_Work>rmdir "Program Files"
+
+C:\FinL2_Work>del "sys.txt"
+C:\FinL2_Work\sys.txt
+Access is denied.
+
+C:\FinL2_Work>icacls "*.txt" /grant:r "%USERNAME%:(D)"
+processed file: prog.txt
+processed file: sys.txt
+Successfully processed 2 files; Failed processing 0 files
+
+C:\FinL2_Work>icacls "*.txt"
+prog.txt EDDIELYN-DML\angel:(DENY)(WDAC,S)
+         EDDIELYN-DML\angel:(D)
+         BUILTIN\Administrators:(I)(F)
+         NT AUTHORITY\SYSTEM:(I)(F)
+         BUILTIN\Users:(I)(RX)
+         NT AUTHORITY\Authenticated Users:(I)(M)
+
+sys.txt EDDIELYN-DML\angel:(DENY)(WDAC,S)
+        EDDIELYN-DML\angel:(D)
+        BUILTIN\Administrators:(I)(F)
+        NT AUTHORITY\SYSTEM:(I)(F)
+        BUILTIN\Users:(I)(RX)
+        NT AUTHORITY\Authenticated Users:(I)(M)
+
+Successfully processed 2 files; Failed processing 0 files
+
+C:\FinL2_Work>wmic logicaldisk get name,size,freespace,description
+Description       FreeSpace     Name  Size
+Local Fixed Disk  404011474944  C:    510745636864
+
+
+C:\FinL2_Work>chkdsk C: /scan
+Access Denied as you do not have sufficient privileges or
+the disk may be locked by another process.
+You have to invoke this utility running in elevated mode
+and make sure the disk is unlocked.
+
+C:\FinL2_Work>chkdsk C: /R
+Access Denied as you do not have sufficient privileges or
+the disk may be locked by another process.
+You have to invoke this utility running in elevated mode
+and make sure the disk is unlocked.
+
+C:\FinL2_Work>
